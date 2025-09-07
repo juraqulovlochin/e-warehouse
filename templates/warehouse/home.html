@@ -1,0 +1,112 @@
+{% extends 'warehouse/base.html' %}
+{% load static %}
+{% block title %}e-Warehouse - Bosh Sahifa{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="text-center mb-4">e-Warehouse ga Xush Kelibsiz!</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {% if user.is_authenticated %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Xush kelibsiz, {{ user.full_name }}!</h3>
+                    <p>Sizning rolingiz: 
+                        {% if user.role == 'admin' %}Admin
+                        {% elif user.role == 'operator' %}Operator
+                        {% else %}Foydalanuvchi{% endif %}
+                    </p>
+                    <p>Bu yerda omborxona tizimini boshqarishingiz mumkin.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                {% if user.role == 'admin' or user.role == 'operator' %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Buyurtmalar</h5>
+                                <p class="card-text">Mahsulotlarni import va export qilish uchun buyurtmalar sahifasiga o'ting.</p>
+                                <a href="{% url 'buyurtma' %}" class="btn btn-primary">Buyurtmalar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Kirim-Chiqim Tarixi</h5>
+                                <p class="card-text">Buyurtmalar tarixini ko'rish va filtrlash.</p>
+                                <a href="{% url 'kirim_chiqim' %}" class="btn btn-primary">Kirim-Chiqim</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Kategoriyalar</h5>
+                                <p class="card-text">Mahsulot kategoriyalarini boshqarish.</p>
+                                <a href="{% url 'category_list' %}" class="btn btn-primary">Kategoriyalar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Hisobotlar</h5>
+                                <p class="card-text">Eng ko'p sotilgan mahsulotlar va ombor statistikasi.</p>
+                                <a href="{% url 'reports' %}" class="btn btn-primary">Hisobotlar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Sozlamalar</h5>
+                                <p class="card-text">Profilingizni tahrirlash va parolingizni o'zgartirish.</p>
+                                <a href="{% url 'settings' %}" class="btn btn-primary">Sozlamalar</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if user.role == 'admin' %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Foydalanuvchilar</h5>
+                                <p class="card-text">Foydalanuvchilarni boshqarish va ularning rollarini o'zgartirish.</p>
+                                <a href="{% url 'user_list' %}" class="btn btn-primary">Foydalanuvchilar</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                <!-- Oddiy foydalanuvchi va boshqa rollar uchun Mahsulotlar -->
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Mahsulotlar</h5>
+                            <p class="card-text">Mahsulotlarni ko'rish.</p>
+                            <a href="{% url 'product_list' %}" class="btn btn-primary">Mahsulotlar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-body">
+                    <h3>Tizimga kirish</h3>
+                    <p>Iltimos, tizimdan foydalanish uchun ro'yxatdan o'ting yoki kiring.</p>
+                    <a href="{% url 'login' %}" class="btn btn-primary me-2">Kirish</a>
+                    <a href="{% url 'signup' %}" class="btn btn-secondary">Ro'yxatdan o'tish</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

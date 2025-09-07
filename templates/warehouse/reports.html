@@ -1,0 +1,43 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Xisobotlar{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Xisobotlar</h1>
+<h2 class="text-xl mb-2">Eng ko'p sotilgan mahsulot</h2>
+<p>{{ top_product.product__name }} - {{ top_product.total }} dona</p>
+<h2 class="text-xl mb-2">Umumiy kirim</h2>
+<p>{{ total_import }} dona</p>
+<h2 class="text-xl mb-2">Umumiy chiqim</h2>
+<p>{{ total_export }} dona</p>
+<h2 class="text-xl mb-2">Kam qolgan mahsulotlar</h2>
+<ul class="list-disc pl-5">
+    {% for product in low_stock %}
+        <li>{{ product.name }} - {{ product.quantity }} {{ product.unit }}</li>
+    {% endfor %}
+</ul>
+<h2 class="text-xl mb-2">Mahsulotlar soni grafikasi</h2>
+<canvas id="quantityChart" width="400" height="200"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('quantityChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ labels|safe }},
+            datasets: [{
+                label: 'Mahsulot soni',
+                data: {{ quantities|safe }},
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Sozlamalar{% endblock %}
+{% block content %}
+<div class="flex">
+    <div class="w-1/4 bg-gray-200 p-4">
+        <div class="flex items-center mb-4">
+            <svg class="h-8 w-8 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 10a4 4 0 100-8 4 4 0 000 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            <span>{{ user.full_name }} ({{ user.role }})</span>
+        </div>
+        <ul>
+            <li><a href="{% url 'product_list' %}" class="block py-2 hover:bg-gray-300">Mahsulotlar</a></li>
+            {% if user.role == 'admin' or user.role == 'operator' %}
+                <li><a href="{% url 'categories' %}" class="block py-2 hover:bg-gray-300">Kategoriyalar</a></li>
+                <li><a href="{% url 'orders' %}" class="block py-2 hover:bg-gray-300">Kirim-Chiqim</a></li>
+                <li><a href="{% url 'reports' %}" class="block py-2 hover:bg-gray-300">Xisobotlar</a></li>
+            {% endif %}
+            {% if user.role == 'admin' %}
+                <li><a href="{% url 'users' %}" class="block py-2 hover:bg-gray-300">Foydalanuvchilar</a></li>
+            {% endif %}
+
+            <li><a href="{% url 'settings' %}" class="block py-2 hover:bg-gray-300">Sozlamalar</a></li>
+        </ul>
+    </div>
+    <div class="w-3/4 p-4">
+        <h1 class="text-2xl font-bold mb-4">Sozlamalar</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="text-{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <p><a href="{% url 'password_change' %}" class="text-blue-500">Parolni o'zgartirish</a></p>
+        <p>Bu yerda foydalanuvchi sozlamalarini boshqarishingiz mumkin.</p>
+    </div>
+</div>
+{% endblock %}

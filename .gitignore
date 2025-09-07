@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+.env
+venv/
+
+
+node_modules/
+npm-debug.log
+package-lock.json
+
+staticfiles/
+media/
+.idea/

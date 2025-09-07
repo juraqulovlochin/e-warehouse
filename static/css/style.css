@@ -1,0 +1,15 @@
+body {
+    background-color: #f8f9fa;
+}
+.navbar {
+    margin-bottom: 20px;
+}
+.alert {
+    margin-bottom: 20px;
+}
+.list-group-item {
+    font-size: 16px;
+}
+.list-group-item-action:hover {
+    background-color: #e9ecef;
+}

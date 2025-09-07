@@ -1,0 +1,22 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <h3>Admin Panel</h3>
+        <div class="list-group">
+            <a href="{% url 'buyurtma' %}" class="list-group-item list-group-item-action">Buyurtmalar</a>
+            <a href="{% url 'kirim_chiqim' %}" class="list-group-item list-group-item-action">Kirim-Chiqim</a>
+            <a href="{% url 'product_list' %}" class="list-group-item list-group-item-action">Mahsulotlar</a>
+            <a href="{% url 'category_list' %}" class="list-group-item list-group-item-action">Kategoriyalar</a>
+            <a href="{% url 'user_list' %}" class="list-group-item list-group-item-action">Foydalanuvchilar</a>
+            <a href="{% url 'reports' %}" class="list-group-item list-group-item-action">Hisobotlar</a>
+            <a href="{% url 'password_change' %}" class="list-group-item list-group-item-action">Parolni o'zgartirish</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h2>Xush kelibsiz, {{ user.full_name }}!</h2>
+        <p>Bu admin dashboardi. Bu yerda tizimni boshqarishingiz mumkin.</p>
+    </div>
+</div>
+{% endblock %}

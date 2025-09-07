@@ -1,0 +1,35 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Buyurtma Export{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>{{ product.name }} ni Export Qilish</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.quantity.label_tag }} {{ form.quantity }}
+            {{ form.customer.label_tag }}
+            <input type="text" id="customer-filter" class="form-control mb-2" placeholder="Foydalanuvchi qidirish...">
+            {{ form.customer }}
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const select = document.querySelector('select[name="customer"]');
+                    const filterInput = document.querySelector('#customer-filter');
+                    filterInput.addEventListener('input', function() {
+                        const filter = filterInput.value.toLowerCase();
+                        Array.from(select.options).forEach(option => {
+                            const text = option.text.toLowerCase();
+                            option.style.display = text.includes(filter) ? '' : 'none';
+                        });
+                    });
+                });
+            </script>
+            <button type="submit" class="btn btn-warning">Export Qilish</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

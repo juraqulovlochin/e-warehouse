@@ -1,0 +1,47 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Buyurtmalar{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Mahsulotlar Buyurtmalari</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nomi</th>
+                    <th>Kategoriya</th>
+                    <th>Soni</th>
+                    <th>Birlik</th>
+                    <th>Narxi</th>
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>{{ product.unit }}</td>
+                    <td>{{ product.price }}</td>
+                    <td>
+                        <a href="{% url 'buyurtma_export' product.id %}" class="btn btn-warning btn-sm">Yuborish (Export)</a>
+                        <a href="{% url 'buyurtma_import' product.id %}" class="btn btn-success btn-sm">Qabul qilish (Import)</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">Mahsulotlar mavjud emas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

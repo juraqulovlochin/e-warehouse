@@ -1,0 +1,41 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Mahsulotlar{% endblock %}
+{% block content %}
+<div class="container mx-auto p-4">
+    <h1 class="text-2xl font-bold mb-6 text-gray-800">Mahsulotlar</h1>
+    {% if user.role == 'admin' or user.role == 'operator' %}
+        <a href="{% url 'product_add' %}" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-6 inline-block hover:bg-blue-700 transition duration-200">Yangi mahsulot qo'shish</a>
+    {% endif %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700">Nomi</th>
+                    <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700">Miqdori</th>
+                    <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700">Birligi</th>
+                    <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700">Narxi (so'm)</th>
+                    {% if user.role == 'admin' or user.role == 'operator' %}
+                        <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700">Amallar</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="py-3 px-4 text-gray-800">{{ product.name }}</td>
+                        <td class="py-3 px-4 text-gray-800">{{ product.quantity }}</td>
+                        <td class="py-3 px-4 text-gray-800">{{ product.unit }}</td>
+                        <td class="py-3 px-4 text-gray-800">{{ product.price }}</td>
+                        {% if user.role == 'admin' or user.role == 'operator' %}
+                            <td class="py-3 px-4">
+                                <a href="{% url 'product_edit' product.pk %}" class="text-blue-500 hover:text-blue-700 font-medium">Tahrirlash</a>
+                                <a href="{% url 'product_delete' product.pk %}" class="text-red-500 hover:text-red-700 font-medium ml-4" onclick="return confirm('O\'chirishni tasdiqlaysizmi?')">O'chirish</a>
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
